@@ -19,7 +19,7 @@ export default function App() {
     <div style={{ display: 'flex'}}>
       <Sidebar currentPage={page} onReplace={setPage} />
 
-      <main style={{ flex: 1, padding: 32 }}>
+      <main style={{ flex: 1, minWidth: 0, padding: 32 }}>
         {page === 'Home' && <Home health={health} />}
         {page === 'Forensic Analysis' && <ForensicAnalysis />}
         {page === 'AI' && <AI />}

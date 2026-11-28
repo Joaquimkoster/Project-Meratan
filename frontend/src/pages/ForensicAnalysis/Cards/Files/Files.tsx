@@ -52,22 +52,22 @@ export default function Files() {
       >
         <input type="file" multiple hidden
           onChange={e => { upload(e.target.files); e.target.value = '' }} />
-        {sending ? 'Enviando...' : 'Clique ou arraste arquivos aqui'}
+        {sending ? 'Uploading...' : 'Click or drag files here'}
       </label>
 
-      <div className="lista-arquivos">
+      <div className="files-list">
         {files.map(f => (
           <div key={f.id} className="note">
             <div className="note-header">
               <a href={`/api/files/${f.id}`} target="_blank" rel="noreferrer">
                 <strong>{f.originalName}</strong>
               </a>
-              <button onClick={() => remove(f.id)}>excluir</button>
+              <button onClick={() => remove(f.id)}>Delete</button>
             </div>
             {f.contentType?.startsWith('image/') && f.contentType !== 'image/svg+xml' && (
               <img className="file-thumb" src={`/api/files/${f.id}`} alt={f.originalName} />
             )}
-            <small>{formatSize(f.sizeBytes)} · {new Date(f.uploadedAt).toLocaleString('pt-BR')}</small>
+            <small>{formatSize(f.sizeBytes)} · {new Date(f.uploadedAt).toLocaleString('en-US')}</small>
             <code className="file-hash">SHA-256: {f.sha256}</code>
           </div>
         ))}

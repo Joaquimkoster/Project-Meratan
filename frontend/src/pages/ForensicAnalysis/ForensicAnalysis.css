@@ -1,8 +1,6 @@
-/* topo: abas + botão */
 .forensic-top {
   display: flex;
   align-items: flex-end;
-  margin-top: 57px;
 }
 
 .forensic-top .tabs {
@@ -19,13 +17,15 @@
   padding: 6px 12px;
   margin: 0 0 30px 16px;
   cursor: pointer;
+  position: relative;
+  top: 19px;
+  left: 0px;
 }
 
 .clear-button:hover {
   background: #2a0a0a;
 }
 
-/* notas: formulário */
 .notes-form {
   display: flex;
   flex-direction: column;
@@ -58,7 +58,6 @@
   align-self: flex-start;
 }
 
-/* notas: lista */
 .note {
   border: 1px solid #222;
   padding: 16px;
@@ -76,17 +75,17 @@
   color: #666;
 }
 
-.lista-notas {
-  max-height: calc(3 * 100px + 2 * 12px);
-  overflow-y: auto;          
+.notes-list {
+  height: calc(3 * 100px + 2 * 12px);
+  overflow-y: auto;
   display: flex;
   flex-direction: column;
   gap: 12px;
-  scrollbar-width: none;    
+  scrollbar-width: none;
 }
 
-.lista-notas::-webkit-scrollbar {
-  display: none;            
+.notes-list::-webkit-scrollbar {
+  display: none;
 }
 
 .files-drop {
@@ -111,27 +110,30 @@
   display: block;
   font-size: 11px;
   color: #666;
-  word-break: break-all; 
+  word-break: break-all;
   margin-top: 4px;
 }
 
-.painel-direita {
-  width: 635px;      
-  margin-left: 1407px;     
+.right-panel {
   display: flex;
   flex-direction: column;
   gap: 16px;
 }
 
-.lista-arquivos {
-  max-height: 400px;        /* aumente ou diminua até ficar bom */
-  overflow-y: auto;         /* rola por dentro */
+.files-list {
+  height: 400px;
+  overflow-y: auto;
   display: flex;
   flex-direction: column;
   gap: 12px;
-  scrollbar-width: none;    /* sem barra (Firefox) */
+  scrollbar-width: none;
 }
 
-.lista-arquivos::-webkit-scrollbar {
-  display: none;            /* sem barra (Chrome, Edge) */
+.files-list::-webkit-scrollbar {
+  display: none;
+}
+
+.notes-list > .note,
+.files-list > .note {
+  flex-shrink: 0;
 }

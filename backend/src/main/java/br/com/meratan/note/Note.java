@@ -16,7 +16,6 @@ public class Note {
     private Instant createdAt;
 
     protected Note() {
-        // Default constructor
     }
 
     public Note(String title, String content) {

@@ -45,28 +45,27 @@ export default function Notes() {
         <div className="notes">
             <div className="notes-form">
                 <input
-                    placeholder="Título"
+                    placeholder="Title"
                     value={title}
                     onChange={e => setTitle(e.target.value)}
                 />
                 <textarea
-                    placeholder="Escreva a nota..."
+                    placeholder="Write your note..."
                     value={content}
                     onChange={e => setContent(e.target.value)}
                 />
-                <button onClick={save}>Salvar nota</button>
+                <button onClick={save}>Save note</button>
             </div>
 
-
-            <div className='lista-notas'>
+            <div className='notes-list'>
             {notes.map(note => (
                 <div key={note.id} className="note">
                     <div className="note-header">
                         <strong>{note.title}</strong>
-                        <button onClick={() => remove(note.id)}>excluir</button>
+                        <button onClick={() => remove(note.id)}>Delete</button>
                     </div>
                     <p>{note.content}</p>
-                    <small>{new Date(note.createdAt).toLocaleString('pt-BR')}</small>
+                    <small>{new Date(note.createdAt).toLocaleString('en-US')}</small>
                 </div>
             ))}
             </div>

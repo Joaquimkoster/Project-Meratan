@@ -14,28 +14,28 @@ export default function ForensicAnalysis() {
   const [version, setVersion] = useState(0)
 
   function clearAll() {
-    const ok = confirm('Apagar TODAS as informações da análise forense? Isso não pode ser desfeito.')
+    const ok = confirm('Delete ALL forensic analysis data? This cannot be undone.')
     if (!ok) return
 
     Promise.all([
-      fetch('/api/forensic', { method: 'DELETE' }),   // notas (o que já existia)
-      fetch('/api/files', { method: 'DELETE' }),      // arquivos
+      fetch('/api/forensic', { method: 'DELETE' }),
+      fetch('/api/files', { method: 'DELETE' }),
+      fetch('/api/kb/evidence', { method: 'DELETE' }),
     ]).then(() => setVersion(v => v + 1))
   }
 
   return (
-    <div className="forensic">
+    <div className="forensic workspace-page">
       <div className="forensic-top">
         <Tabs tabs={tabs} currentTab={tab} onReplace={setTab} />
         <button className="clear-button" onClick={clearAll}>
-          <Trash2 size={14} /> Apagar tudo
+          <Trash2 size={14} /> Delete all
         </button>
       </div>
 
-
-      <div key={version}>
+      <div key={version} className="workspace-panel">
         {tab === 'file-analysis' &&
-          <div className='painel-direita'>
+          <div className='right-panel'>
             <Notes /> <Files />
           </div>}
 

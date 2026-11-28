@@ -2,6 +2,7 @@ node_modules/
 dist/
 target/
 data/
+backend/kb-files/
 *.log
 .idea/
 .vscode/

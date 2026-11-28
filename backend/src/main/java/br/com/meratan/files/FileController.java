@@ -72,9 +72,9 @@ public class FileController {
     @DeleteMapping
     public void deleteAll() throws IOException {
         for (StoredFile f : repo.findAll()) {
-            Files.deleteIfExists(dir.resolve(f.storedName)); // apaga o arquivo da pasta uploads
+            Files.deleteIfExists(dir.resolve(f.storedName));
         }
-        repo.deleteAll(); // apaga os registros do banco
+        repo.deleteAll();
     }
 
     private StoredFile find(Long id) {

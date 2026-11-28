@@ -1,16 +1,26 @@
-# versão 0.0.1
+# Version 0.0.1
 
-- ambiente: java 25, spring boot 4.2.0, react, typescript, vite e lucide-react. node `^20.19.0 || >=22.12.0`; maven incluído pelo wrapper.
-- backend: em `backend/`, execute `./mvnw spring-boot:run`. acesso local: `http://127.0.0.1:8080`.
-- frontend: em `frontend/`, execute `npm ci` e `npm run dev`. acesso usual: `http://localhost:5173`.
-- navegação: menu lateral com `Home` e `Forensic Analysis`. selecione `Home` para ver o estado da conexão com o backend; em `Forensic Analysis`, há as abas `File Analysis` e `Notes`.
-- notas: em `Notes`, é possível criar, listar e excluir notas com título, conteúdo e data de criação. a listagem vem da mais recente para a mais antiga e os dados persistem no h2.
-- rota: `GET /api/health` retorna `{"status":"ok","version":"0.0.1"}`.
-- rotas de notas: `GET /api/notes` lista as notas; `POST /api/notes` recebe `{"title":"Título","content":"Conteúdo"}` e retorna a nota criada com status `201`; `DELETE /api/notes/{id}` exclui uma nota e retorna `204`.
-- validação: título e conteúdo são obrigatórios e não podem conter apenas espaços (`@NotBlank`); o banco define até 200 caracteres para o título e 10000 para o conteúdo.
-- limpeza: `DELETE /api/forensic` apaga todas as notas do banco e retorna `204`. o botão `Apagar tudo` pede confirmação antes de chamar a rota; não há separação por caso ou análise.
-- banco: h2 em `backend/data/meratan.mv.db`, usuário `sa`, senha vazia. inicie sempre dentro de `backend/` para usar o mesmo arquivo; os dados não vão para o git.
-- migração: flyway executa `backend/src/main/resources/db/migration/V1__create_note.sql` na inicialização e cria a tabela `notes` com `id`, `title`, `content` e `created_at`.
-- configuração: `backend/src/main/resources/application.properties`; proxy `/api` em `frontend/vite.config.ts`.
-- build: em `frontend/`, execute `npm run build`; em `backend/`, execute `./mvnw verify` para testar e empacotar o backend.
-- estado: interface inicial e notas disponíveis, sem autenticação. a aba `File Analysis` ainda está vazia; gestão de casos, evidências, processamento forense, timeline, ia e relatórios ainda não foram implementados.
+- Environment: Java 25, Spring Boot 4.2.0, React, TypeScript, Vite, and Lucide React. Node.js `^20.19.0 || >=22.12.0`; Maven is included through the wrapper.
+- Backend: run `./mvnw spring-boot:run` from `backend/`. Local address: `http://127.0.0.1:8080`.
+- Frontend: run `npm ci` and `npm run dev` from `frontend/`. Default address: `http://localhost:5173`.
+- Navigation: the sidebar includes `Home` and `Forensic Analysis`. Select `Home` to check the backend connection status; `Forensic Analysis` provides the `File Analysis` and `Notes` tabs.
+- Notes: create, list, and delete notes with a title, content, and creation date in `Notes`. Notes are listed newest first and persist in H2.
+- Health endpoint: `GET /api/health` returns `{"status":"ok","version":"0.0.1"}`.
+- Note endpoints: `GET /api/notes` lists notes; `POST /api/notes` accepts `{"title":"Title","content":"Content"}` and returns the created note with status `201`; `DELETE /api/notes/{id}` deletes a note and returns `204`.
+- Validation: title and content are required and cannot contain only whitespace (`@NotBlank`); the database allows up to 200 characters for the title and 10000 for the content.
+- Clear analysis: `DELETE /api/forensic` deletes all notes from the database and returns `204`. The `Delete all` button asks for confirmation before calling the endpoint; data is not separated by case or analysis.
+- Database: H2 at `backend/data/meratan.mv.db`, username `sa`, empty password. Always start from `backend/` to use the same file; database files are excluded from Git.
+- Migration: Flyway runs `backend/src/main/resources/db/migration/V1__create_note.sql` on startup and creates the `notes` table with `id`, `title`, `content`, and `created_at`.
+- Configuration: `backend/src/main/resources/application.properties`; the `/api` proxy is configured in `frontend/vite.config.ts`.
+- Build: run `npm run build` from `frontend/`; run `./mvnw verify` from `backend/` to test and package the backend.
+- Status: the initial interface and notes are available, without authentication. `File Analysis` is still empty; case management, evidence handling, forensic processing, timeline, AI, and reports have not been implemented yet.
+
+## Knowledge base API
+
+The knowledge base endpoints use the English identifiers `knowledge` and `evidence`:
+
+- `POST /api/kb/{base}` uploads and indexes a file using the multipart field `file`.
+- `GET /api/kb/{base}` lists indexed documents.
+- `GET /api/kb/{base}/search?q=...&k=4` searches the indexed passages.
+- `DELETE /api/kb/{base}/{id}` deletes an indexed document.
+- `DELETE /api/kb/{base}` clears the selected base.

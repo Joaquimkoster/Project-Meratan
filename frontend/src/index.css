@@ -1,6 +1,27 @@
+html {
+    scrollbar-gutter: stable;
+}
+
 body {
     margin: 0;
     background: #000000;
     color: #ffffff;
     font-family: sans-serif;
+}
+
+.workspace-page {
+    --workspace-top: 57px;
+    --workspace-header-height: 68px;
+    display: grid;
+    grid-template-rows: minmax(var(--workspace-header-height), auto) auto;
+    margin-top: var(--workspace-top);
+}
+
+.workspace-panel {
+    grid-row: 2;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 635px;
+    min-width: 0;
+    margin-left: auto;
 }
