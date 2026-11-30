@@ -21,18 +21,7 @@ The project will come in two forms:
 
 Development documentation: [environment, routes, database and commands](Docs/README.md).
 
----
 
-## Version 0.0.1
-
-- **Navigation**: sidebar with Home and Forensic Analysis pages; Home displays the backend connection status.
-- **Notes**: create, list and delete notes in Forensic Analysis → Notes, with a title, content and creation date. Notes are listed newest first and persist in the local H2 database.
-- **Clear analysis**: the “Delete all” button asks for confirmation and currently deletes all notes in the database.
-- **API**: health check, note listing/creation/deletion and analysis clearing through `/api` routes.
-- **Database**: Flyway migration creates the `notes` table on backend startup.
-- **Current limits**: File Analysis is an empty tab. Authentication, case management, evidence handling, forensic processing, timeline, AI and reports are not implemented yet.
-
----
 
 ## Tech stack
 
