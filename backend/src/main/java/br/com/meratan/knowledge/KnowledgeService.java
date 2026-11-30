@@ -13,6 +13,7 @@ import java.util.Comparator;
 import java.util.HexFormat;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -106,7 +107,7 @@ public class KnowledgeService {
                     return new Hit(d.name, d.sha256, c.location, c.chunkText,
                                    cosine(q, toFloats(c.embedding)));
                 })
-                .sorted(Comparator.comparingDouble(Hit::score).reversed())
+                .sorted(Comparator.comparingDouble((Hit hit) -> Objects.requireNonNull(hit).score()).reversed())
                 .limit(k)
                 .toList();
     }
