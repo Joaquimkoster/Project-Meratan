@@ -50,8 +50,8 @@ Development documentation: [environment, routes, database and commands](Docs/REA
 ```
 meratan/
 ├── Docs/
-│   └── README.md     # Development documentation
-├── backend/          # Java API (Spring Boot)
+│   └── README.md
+├── backend/
 │   ├── mvnw
 │   ├── pom.xml
 │   └── src/main/
@@ -62,7 +62,7 @@ meratan/
 │       └── resources/
 │           ├── application.properties
 │           └── db/migration/
-└── frontend/         # React UI (Vite + TypeScript)
+└── frontend/
     ├── index.html
     ├── package.json
     ├── vite.config.ts
@@ -70,8 +70,8 @@ meratan/
     └── src/
         ├── main.tsx
         ├── App.tsx
-        ├── components/    # Sidebar and tabs
-        └── pages/         # Home, Forensic Analysis and Notes
+        ├── components/
+        └── pages/
 ```
 
 ---

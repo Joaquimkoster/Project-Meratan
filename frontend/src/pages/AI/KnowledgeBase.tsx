@@ -105,7 +105,7 @@ export default function KnowledgeBase() {
               </div>
             </div>
             <small>
-              {d.chunks} chunks · {new Date(d.createdAt).toLocaleString('pt-BR')}
+              {d.chunks} chunks · {new Date(d.createdAt).toLocaleString('en-US')}
             </small>
             <code className="kb-hash">SHA-256: {d.sha256}</code>
           </div>

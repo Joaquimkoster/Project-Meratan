@@ -21,7 +21,7 @@ class KnowledgeControllerTests {
     Path dir;
 
     @ParameterizedTest
-    @ValueSource(strings = {"relatório.PDF", "notas.txt", "dados.csv", "markup.xml"})
+    @ValueSource(strings = {"report.PDF", "résumé.txt", "data.csv", "markup.xml"})
     void servesOriginalInlineWithTheExpectedContentType(String name) throws Exception {
         byte[] content = "<script>alert('example')</script>".getBytes(StandardCharsets.UTF_8);
         Path path = Files.write(dir.resolve("original"), content);

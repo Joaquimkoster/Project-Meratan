@@ -115,10 +115,10 @@ class KnowledgeServiceTests {
     void storesTheOriginalAndDeletesItWithTheDocument() throws Exception {
         long id = UUID.randomUUID().getMostSignificantBits() & Long.MAX_VALUE;
         Path path = Path.of("kb-files", Long.toString(id));
-        byte[] data = "Original content: ação".getBytes(StandardCharsets.UTF_8);
-        var file = new MockMultipartFile("file", "ação.txt", "text/plain", data);
+        byte[] data = "Original content: résumé".getBytes(StandardCharsets.UTF_8);
+        var file = new MockMultipartFile("file", "résumé.txt", "text/plain", data);
         when(extractor.extract(anyString(), anyString(), any(byte[].class)))
-                .thenReturn(List.of(new TextExtractor.Piece("lines 1–1", "Original content: ação")));
+                .thenReturn(List.of(new TextExtractor.Piece("lines 1–1", "Original content: résumé")));
         when(ollama.embed(anyList())).thenReturn(List.of(new float[] {1, 0}));
         when(docs.save(any(KbDocument.class))).thenAnswer(invocation -> {
             KbDocument d = invocation.getArgument(0);
@@ -133,7 +133,7 @@ class KnowledgeServiceTests {
             assertArrayEquals(data, Files.readAllBytes(path));
             var stored = service.file("knowledge", id);
             assertEquals(path, stored.path());
-            assertEquals("ação.txt", stored.name());
+            assertEquals("résumé.txt", stored.name());
             assertStatus(HttpStatus.NOT_FOUND, () -> service.file("evidence", id));
 
             service.delete("knowledge", id);
