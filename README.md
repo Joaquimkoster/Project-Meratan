@@ -144,4 +144,4 @@ Press `Ctrl + C` in each terminal.
 
 ## Author
 
-**Joaquim Koster**, Computer Science student.
+**Joaquim Koster**
