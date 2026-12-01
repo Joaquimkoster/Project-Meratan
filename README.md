@@ -199,4 +199,4 @@ See the [development guide](Docs/README.md) for API endpoints, request examples,
 
 ## Author
 
-**Joaquim Koster**
+**Joaquim Köster**
