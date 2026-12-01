@@ -2,7 +2,7 @@
 
 > Digital Investigation and Cybersecurity Platform
 
-**Meratan** is a platform for digital investigation and forensic analysis, built to support forensic examiners and police teams. It stores investigation data on the backend machine and uses Ollama for AI inference and document embeddings. Ollama can run on the same machine or on a configured network host.
+**Meratan** is a platform for digital investigation and forensic analysis, built to support forensic examiners and police teams. It stores investigation data on the backend machine and uses Ollama for document embeddings and local AI inference, with optional Groq cloud inference. Ollama can run on the same machine or on a configured network host.
 
 **Core principle:** AI helps interpret information, but it never replaces evidence, chain of custody, or human validation.
 
@@ -13,7 +13,7 @@
 - **Home:** displays the backend connection status and API version.
 - **Forensic Analysis → File Analysis:** provides notes and file uploads in the same workspace. Notes support creation, listing, and deletion. Uploaded files include their original name, size, upload date, and SHA-256 hash, with image previews and links to open or download originals.
 - **AI → Knowledge base:** uploads and indexes PDF and UTF-8 text documents, including `.txt`, `.md`, `.csv`, `.log`, `.json`, and `.xml`. Displays document hashes, indexed passage counts, and original files; supports individual and bulk removal.
-- **AI → Chat:** retrieves relevant passages from the `knowledge` and `evidence` bases before calling Ollama. The prompt requests English answers, source citations such as `[K1]` and `[E1]`, and a distinction between facts and hypotheses. Returned sources include the document name, location, hash, and similarity score. Chat history is stored in the browser's local storage.
+- **AI → Chat:** retrieves relevant passages from the `knowledge` and `evidence` bases locally, then calls the selected provider: **Local (Ollama)** or **Cloud (Groq)**. Messages with fewer than three words skip retrieval; retrieved passages must score at least `0.50`. The active button and provider choice persist in the browser; each answer identifies its provider and model. Providers are never switched automatically on failure. The prompt requests English answers, source citations such as `[K1]` and `[E1]`, and a distinction between facts and hypotheses when analyzing evidence. Simple conversations and general questions use a normal response format. Returned sources include the document name, location, hash, and similarity score. Chat history is stored in the browser's local storage.
 - **Clear analysis:** after confirmation, **Delete all** removes notes, uploaded files, and the indexed `evidence` base. The `knowledge` base and browser chat history are retained.
 - **Persistence:** an embedded H2 database stores metadata, notes, document passages, and embeddings. Original files are stored separately on disk. Flyway applies database migrations on startup.
 
@@ -38,7 +38,7 @@ Planned capabilities include:
 | Backend | Java 25, Spring Boot 4.2.0, Spring Data JPA, Bean Validation |
 | Database | H2, Flyway |
 | Document extraction | Apache PDFBox 3.0.3, UTF-8 text parsing |
-| AI | Ollama chat and embedding APIs |
+| AI | Ollama chat and embedding APIs; optional Groq chat completions API |
 | Frontend | React, TypeScript, Vite, Lucide React |
 | Build | Maven Wrapper, npm |
 
@@ -118,6 +118,12 @@ ollama.embed-model=bge-m3
 ```
 
 The checked-in Ollama URL points to a LAN host. Set it to the address of your own Ollama server, or override it with the `OLLAMA_URL` environment variable. After changing the embedding model, delete and upload indexed documents again so their embeddings match the new model.
+
+To enable cloud answers, copy `backend/.env.example` to `backend/.env` and set `GROQ_API_KEY` to your Groq API key. The backend automatically imports this file when started from `backend/`; use unquoted `KEY=value` entries. `.env` is ignored by Git. Never put the key in frontend code or a `VITE_` variable. Restart the backend after changing this file.
+
+`AI_MODE=hybrid` enables both provider buttons, with Local selected initially. The browser remembers the user's explicit selection across reloads. `AI_MODE=local` or `AI_MODE=cloud` restricts the available provider. `GROQ_MODEL` overrides the configured cloud model (`qwen/qwen3.8-27b`); see [Groq's available models](https://console.groq.com/docs/models). `GROQ_MAX_COMPLETION_TOKENS` sets the output token budget (default `400`); keep it within your account's model limits. Without a key, the Groq button is disabled and local answers still work.
+
+When Cloud is selected, the question, recent conversation, and any retrieved document passages are sent to Groq. Original uploads and embeddings remain on the configured local backend/Ollama infrastructure. **Use documents** is off initially, so Groq can answer even when Ollama is unavailable. Enable it to consult indexed documents; this requires Ollama in both modes and a search failure stops the request. The browser remembers this choice, and the interface and prompt make the absence of document retrieval explicit. API requests that omit `useDocuments` retain document retrieval for compatibility. The provider controls automatically reconnect if the backend is unavailable; a missing configuration route indicates that the backend needs restarting after an update.
 
 ### 2. Start the backend
 

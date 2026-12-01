@@ -8,6 +8,88 @@
   margin-bottom: 1px;
 }
 
+.ai-provider-bar {
+  padding: 12px 0;
+}
+
+.ai-provider-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ai-provider-buttons button {
+  padding: 8px 14px;
+  border: 1px solid #444;
+  background: #0b0b0b;
+  color: #aaa;
+  cursor: pointer;
+}
+
+.ai-provider-buttons button.active {
+  border-color: #89b4a0;
+  background: #1c3027;
+  color: #d6eee1;
+}
+
+.ai-provider-buttons button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.ai-provider-buttons button:focus-visible {
+  outline: 2px solid #89b4a0;
+  outline-offset: 3px;
+}
+
+.ai-provider-note,
+.ai-reply-provider {
+  color: #999;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.ai-provider-note {
+  margin: 8px 0 0;
+}
+
+.ai-reply-provider {
+  margin-top: 8px;
+}
+
+.ai-error {
+  margin-top: 12px;
+  color: #efaaaa;
+  font-size: 13px;
+}
+
+.ai-settings-error,
+.ai-documents-option {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.ai-settings-error {
+  color: #efaaaa;
+}
+
+.ai-settings-error button {
+  padding: 4px 8px;
+}
+
+.ai-documents-option {
+  color: #ccc;
+}
+
+.ai-documents-option span {
+  color: #999;
+}
+
 .ai-msgs {
   flex: 1;
   min-height: 0;

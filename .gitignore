@@ -6,3 +6,4 @@ backend/kb-files/
 *.log
 .idea/
 .vscode/
+.env
