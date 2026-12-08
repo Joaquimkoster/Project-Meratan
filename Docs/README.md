@@ -72,7 +72,6 @@ caminhos para desenvolver
 | `backend/.mvn/wrapper/maven-wrapper.properties` | versao e download do maven |
 | `frontend/src/pages/` | paginas e funcionalidades da interface |
 | `frontend/src/components/` | menu lateral e abas |
-| `frontend/src/index.css` | estilos globais; estilos das paginas ficam junto delas |
 | `frontend/package.json` e `frontend/tsconfig.json` | dependencias, comandos e configuracao typescript |
 
 dados e comportamento importante
@@ -84,3 +83,7 @@ dados e comportamento importante
 - enviar em `/api/files` apenas armazena o arquivo; para a ia consultar evidencias, envie tambem em `/api/kb/evidence`. a tela da base de conhecimento gerencia somente `knowledge`.
 - excluir tudo na analise forense pede confirmacao e chama `/api/forensic`, `/api/files` e `/api/kb/evidence`. preserva conhecimento e historico da conversa; as tres chamadas nao formam uma unica transacao.
 - estado atual: inicio, notas, arquivos, base de conhecimento e conversa com ia disponiveis. ainda sem autenticacao, separacao por caso, cadeia de custodia formal, processamento forense, linha do tempo ou relatorios. conclusoes da ia exigem revisao humana.
+
+
+
+## versao 0.0.2

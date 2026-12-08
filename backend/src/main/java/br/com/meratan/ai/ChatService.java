@@ -91,7 +91,7 @@ public class ChatService {
         Map<String, Object> body = cloud
                 ? Map.of("model", cloudModel, "messages", messages, "stream", false, "max_completion_tokens", cloudMaxTokens)
                 : Map.of("model", localModel, "messages", messages, "stream", false, "think", false,
-                        "options", Map.of("num_ctx", 4096, "num_predict", 400, "num_thread", 2));
+                        "options", Map.of("num_ctx", 4096, "num_predict", 400, "num_thread", 2, "temperature", 0.2));
         try {
             Map<?, ?> response = (cloud ? groq : ollama).post()
                     .uri(cloud ? "/chat/completions" : "/api/chat")
